@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitty Platformer 2D</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <h1>Kitty Platformer 2D — v5</h1>
+    <button id="btn-menu" class="btn-small" type="button">Lobby (Esc)</button>
+  </div>
+
+  <div class="game-wrapper">
+    <!-- Barra de HUD personalizada com rostinhos de vida por skin -->
+    <div id="hk-hud-bar" class="hk-hud-bar hidden" aria-label="Status da partida">
+      <span class="hk-hud-bow" aria-hidden="true">🎀</span>
+      <div class="hk-hud-stats">
+        <span class="hk-hud-item hk-hud-apples">🍎 <span id="hud-apples">0/3</span></span>
+        <span class="hk-hud-item hk-hud-stars">★ <span id="hud-stars">0</span></span>
+        <span id="hud-stage" class="hk-hud-stage">(Fase 1)</span>
+      </div>
+      <div id="hk-hud-lives" class="hk-hud-lives" aria-label="Vidas"></div>
+    </div>
+
+    <canvas id="game" width="960" height="540"></canvas>
+
+    <!-- LOBBY / MENU PRINCIPAL -->
+    <div id="lobby" class="lobby-overlay">
+      <div class="lobby-card">
+        <h2>Kitty Platformer 2D</h2>
+        <p class="lobby-subtitle">Escolha sua skin e entre em uma fase!</p>
+
+        <button id="btn-play-current" class="btn-primary" type="button">
+          ▶ Jogar Fase Atual (Nível 1)
+        </button>
+
+        <div class="lobby-section">
+          <h3>Escolher Fase</h3>
+          <div id="level-buttons" class="btn-grid"></div>
+        </div>
+
+        <div class="lobby-section">
+          <h3>Skins</h3>
+          <div id="skin-buttons" class="btn-grid skins-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="controls">
+    Controles: <b>Setas / A e D</b> para andar | <b>Espaço / W / Seta Cima</b> para pular | <b>R</b> reiniciar fase | <b>Esc</b> abrir Lobby
+  </p>
+
+  <script src="game.js"></script>
+</body>
+</html>
