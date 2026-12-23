@@ -659,3 +659,71 @@ button:active {
   border-color: rgba(255, 255, 255, 0.18);
   background: rgba(0, 0, 0, 0.2);
 }
+/* ================= CONTROLES TOUCH NA TELA (MOBILE / TABLET) ================= */
+#touch-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 16px 16px;
+}
+
+#touch-controls.is-hidden-for-lobby {
+  display: none;
+}
+
+.touch-dpad,
+.touch-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.touch-btn {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  background: rgba(114, 20, 74, 0.62);
+  border: 2.5px solid rgba(255, 224, 240, 0.88);
+  color: #fff7fb;
+  font-size: 20px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  box-shadow: 0 5px 0 rgba(56, 6, 36, 0.72), 0 8px 16px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(4px);
+}
+
+.touch-btn-jump {
+  background: rgba(225, 42, 129, 0.72);
+}
+
+.touch-btn-shoot {
+  background: rgba(255, 196, 38, 0.82);
+  color: #3d1228;
+}
+
+.touch-btn.is-pressed {
+  transform: translateY(3px) scale(0.95);
+  filter: brightness(1.16);
+  box-shadow: 0 2px 0 rgba(56, 6, 36, 0.72);
+}
+
+@media (max-width: 720px) {
+  #touch-controls {
+    padding: 0 10px 10px;
+  }
+  .touch-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+}

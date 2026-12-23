@@ -5158,7 +5158,95 @@ function loop(timestamp) {
   lastTime = timestamp;
   update(dt);
   draw();
-  requestAnimationFrame(loop);
+  
+// Controles touch minimalistas para celular e tablet (andar, pular, agachar, atirar)
+(function initTouchControls() {
+  if (typeof document === 'undefined') return;
+
+  const touchControlsEl = document.getElementById('touch-controls');
+  const btnLeft = document.getElementById('btn-touch-left');
+  const btnRight = document.getElementById('btn-touch-right');
+  const btnCrouch = document.getElementById('btn-touch-crouch');
+  const btnJump = document.getElementById('btn-touch-jump');
+  const btnShoot = document.getElementById('btn-touch-shoot');
+
+  if (!touchControlsEl || !btnLeft || !btnRight || !btnCrouch || !btnJump || !btnShoot) return;
+
+  const activePointers = new Map();
+
+  function syncTouchHudVisibility() {
+    const inGameplay = gameState === 'playing' && !deathAnim.active;
+    touchControlsEl.classList.toggle('is-hidden-for-lobby', !inGameplay);
+  }
+
+  function setPressed(btn, pressed) {
+    btn.classList.toggle('is-pressed', pressed);
+  }
+
+  function bindHoldButton(btn, keyCode) {
+    const release = (e) => {
+      if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
+      keys[keyCode] = false;
+      setPressed(btn, false);
+    };
+
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      btn.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, btn);
+      keys[keyCode] = true;
+      setPressed(btn, true);
+    });
+    btn.addEventListener('pointerup', release);
+    btn.addEventListener('pointercancel', release);
+    btn.addEventListener('lostpointercapture', release);
+  }
+
+  bindHoldButton(btnLeft, 'ArrowLeft');
+  bindHoldButton(btnRight, 'ArrowRight');
+  bindHoldButton(btnCrouch, 'ArrowDown');
+
+  btnJump.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    btnJump.setPointerCapture(e.pointerId);
+    setPressed(btnJump, true);
+    if (gameState === 'playing' && !deathAnim.active) {
+      jumpJustPressed = true;
+    }
+  });
+  const releaseJump = () => setPressed(btnJump, false);
+  btnJump.addEventListener('pointerup', releaseJump);
+  btnJump.addEventListener('pointercancel', releaseJump);
+  btnJump.addEventListener('lostpointercapture', releaseJump);
+
+  btnShoot.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    btnShoot.setPointerCapture(e.pointerId);
+    setPressed(btnShoot, true);
+    if (gameState === 'playing' && !deathAnim.active) {
+      triggerHelloKittyShot();
+    }
+  });
+  const releaseShoot = () => setPressed(btnShoot, false);
+  btnShoot.addEventListener('pointerup', releaseShoot);
+  btnShoot.addEventListener('pointercancel', releaseShoot);
+  btnShoot.addEventListener('lostpointercapture', releaseShoot);
+
+  const origUpdateHudBar = typeof updateHudBar === 'function' ? updateHudBar : null;
+  if (origUpdateHudBar) {
+    window.updateHudBar = function(collectedApples) {
+      origUpdateHudBar(collectedApples);
+      syncTouchHudVisibility();
+    };
+    updateHudBar = window.updateHudBar;
+  }
+  syncTouchHudVisibility();
+})();
+
+requestAnimationFrame(loop);
 }
 
 requestAnimationFrame(loop);

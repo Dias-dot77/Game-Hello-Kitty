@@ -1,57 +1,52 @@
+
+
+
+
+Henzzo Rychard
+
+
+index
+
+Exportar
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Kitty Platformer 2D</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="topbar">
-    <h1>Kitty Platformer 2D — v5</h1>
-    <button id="btn-menu" class="btn-small" type="button">Lobby (Esc)</button>
+  <canvas id="game" width="960" height="540"></canvas>
+
+  <div id="hk-hud-bar" class="hidden">
+    <div id="hk-hud-lives"></div>
+    <div class="hk-hud-stats">
+      <span>🍎 <strong id="hud-apples">0/0</strong></span>
+      <span>★ <strong id="hud-stars">0</strong></span>
+      <span id="hud-stage">(Fase 1)</span>
+    </div>
+    <button id="btn-menu" type="button">Lobby</button>
   </div>
 
-  <div class="game-wrapper">
-    <!-- Barra de HUD personalizada com rostinhos de vida por skin -->
-    <div id="hk-hud-bar" class="hk-hud-bar hidden" aria-label="Status da partida">
-      <span class="hk-hud-bow" aria-hidden="true">🎀</span>
-      <div class="hk-hud-stats">
-        <span class="hk-hud-item hk-hud-apples">🍎 <span id="hud-apples">0/3</span></span>
-        <span class="hk-hud-item hk-hud-stars">★ <span id="hud-stars">0</span></span>
-        <span id="hud-stage" class="hk-hud-stage">(Fase 1)</span>
-      </div>
-      <div id="hk-hud-lives" class="hk-hud-lives" aria-label="Vidas"></div>
-    </div>
-
-    <canvas id="game" width="960" height="540"></canvas>
-
-    <!-- LOBBY / MENU PRINCIPAL -->
-    <div id="lobby" class="lobby-overlay">
-      <div class="lobby-card">
-        <h2>Kitty Platformer 2D</h2>
-        <p class="lobby-subtitle">Escolha sua skin e entre em uma fase!</p>
-
-        <button id="btn-play-current" class="btn-primary" type="button">
-          ▶ Jogar Fase Atual (Nível 1)
-        </button>
-
-        <div class="lobby-section">
-          <h3>Escolher Fase</h3>
-          <div id="level-buttons" class="btn-grid"></div>
-        </div>
-
-        <div class="lobby-section">
-          <h3>Skins</h3>
-          <div id="skin-buttons" class="btn-grid skins-grid"></div>
-        </div>
-      </div>
-    </div>
+  <div id="lobby" class="hidden">
+    <button id="btn-play-current" type="button">Jogar</button>
+    <div id="level-buttons"></div>
+    <div id="skin-buttons"></div>
   </div>
 
-  <p class="controls">
-    Controles: <b>Setas / A e D</b> para andar | <b>Espaço / W / Seta Cima</b> para pular | <b>R</b> reiniciar fase | <b>Esc</b> abrir Lobby
-  </p>
+  <div id="touch-controls" aria-label="Controles de toque">
+    <div class="touch-dpad">
+      <button id="btn-touch-left" class="touch-btn" type="button" aria-label="Andar para a esquerda">◀</button>
+      <button id="btn-touch-right" class="touch-btn" type="button" aria-label="Andar para a direita">▶</button>
+    </div>
+    <div class="touch-actions">
+      <button id="btn-touch-crouch" class="touch-btn" type="button" aria-label="Agachar">▼</button>
+      <button id="btn-touch-jump" class="touch-btn touch-btn-jump" type="button" aria-label="Pular">▲</button>
+      <button id="btn-touch-shoot" class="touch-btn touch-btn-shoot" type="button" aria-label="Atirar">✦</button>
+    </div>
+  </div>
 
   <script src="game.js"></script>
 </body>
