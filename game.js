@@ -4735,7 +4735,14 @@ function updateHudBar(collectedApples) {
   const stageEl = document.getElementById('hud-stage');
   const livesEl = document.getElementById('hk-hud-lives');
 
-  if (applesEl) applesEl.textContent = `${collectedApples}/${totalApples}`;
+  if (applesEl) {
+    applesEl.textContent = `${collectedApples}/${totalApples}`;
+    if (applesEl.parentElement) {
+      applesEl.parentElement.classList.remove('hk-hud-pop');
+      void applesEl.parentElement.offsetWidth;
+      applesEl.parentElement.classList.add('hk-hud-pop');
+    }
+  }
   if (starsEl) starsEl.textContent = String(score);
   if (stageEl) stageEl.textContent = stageText;
 
@@ -5207,16 +5214,31 @@ function loop(timestamp) {
   bindHoldButton(btnRight, 'ArrowRight');
   bindHoldButton(btnCrouch, 'ArrowDown');
 
+  const releaseJump = (e) => {
+    if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
+    keys['ArrowUp'] = false;
+    setPressed(btnJump, false);
+  };
   btnJump.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     e.stopPropagation();
     btnJump.setPointerCapture(e.pointerId);
+    activePointers.set(e.pointerId, btnJump);
     setPressed(btnJump, true);
     if (gameState === 'playing' && !deathAnim.active) {
-      jumpJustPressed = true;
+      const nearLadder = typeof ladders !== 'undefined' && ladders.some((l) =>
+        player.x + player.w > l.x + 4 &&
+        player.x < l.x + l.w - 4 &&
+        player.y + player.h > l.y - 6 &&
+        player.y < l.y + l.h + 6
+      );
+      if (player.onLadder || nearLadder) {
+        keys['ArrowUp'] = true;
+      } else {
+        jumpJustPressed = true;
+      }
     }
   });
-  const releaseJump = () => setPressed(btnJump, false);
   btnJump.addEventListener('pointerup', releaseJump);
   btnJump.addEventListener('pointercancel', releaseJump);
   btnJump.addEventListener('lostpointercapture', releaseJump);
