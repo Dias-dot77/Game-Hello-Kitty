@@ -5166,11 +5166,12 @@ function loop(timestamp) {
   update(dt);
   draw();
   
-// Controles touch minimalistas para celular e tablet (andar, pular, agachar, atirar)
+// Controles touch minimalistas para celular e tablet (esquerda, direita, agachar, subir escada, pular, atirar)
 (function initTouchControls() {
   if (typeof document === 'undefined') return;
 
   const touchControlsEl = document.getElementById('touch-controls');
+  const btnUp = document.getElementById('btn-touch-up');
   const btnLeft = document.getElementById('btn-touch-left');
   const btnRight = document.getElementById('btn-touch-right');
   const btnCrouch = document.getElementById('btn-touch-crouch');
@@ -5214,9 +5215,37 @@ function loop(timestamp) {
   bindHoldButton(btnRight, 'ArrowRight');
   bindHoldButton(btnCrouch, 'ArrowDown');
 
+  if (btnUp) {
+    const releaseUp = (e) => {
+      if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
+      keys['ArrowUp'] = false;
+      setPressed(btnUp, false);
+    };
+    btnUp.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      btnUp.setPointerCapture(e.pointerId);
+      activePointers.set(e.pointerId, btnUp);
+      setPressed(btnUp, true);
+      if (gameState === 'playing' && !deathAnim.active) {
+        const nearLadder = typeof ladders !== 'undefined' && ladders.some((l) =>
+          player.x + player.w > l.x + 4 &&
+          player.x < l.x + l.w - 4 &&
+          player.y + player.h > l.y - 6 &&
+          player.y < l.y + l.h + 6
+        );
+        if (player.onLadder || nearLadder) {
+          keys['ArrowUp'] = true;
+        }
+      }
+    });
+    btnUp.addEventListener('pointerup', releaseUp);
+    btnUp.addEventListener('pointercancel', releaseUp);
+    btnUp.addEventListener('lostpointercapture', releaseUp);
+  }
+
   const releaseJump = (e) => {
     if (e && e.pointerId !== undefined) activePointers.delete(e.pointerId);
-    keys['ArrowUp'] = false;
     setPressed(btnJump, false);
   };
   btnJump.addEventListener('pointerdown', (e) => {
@@ -5226,17 +5255,7 @@ function loop(timestamp) {
     activePointers.set(e.pointerId, btnJump);
     setPressed(btnJump, true);
     if (gameState === 'playing' && !deathAnim.active) {
-      const nearLadder = typeof ladders !== 'undefined' && ladders.some((l) =>
-        player.x + player.w > l.x + 4 &&
-        player.x < l.x + l.w - 4 &&
-        player.y + player.h > l.y - 6 &&
-        player.y < l.y + l.h + 6
-      );
-      if (player.onLadder || nearLadder) {
-        keys['ArrowUp'] = true;
-      } else {
-        jumpJustPressed = true;
-      }
+      jumpJustPressed = true;
     }
   });
   btnJump.addEventListener('pointerup', releaseJump);
